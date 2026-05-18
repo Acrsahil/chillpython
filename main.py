@@ -1,88 +1,66 @@
-words = [
-    "ability", "absence", "account", "achieve", "academy", "adapter",
-    "adoring", "advance", "adverse", "advisor", "against", "airline",
-    "alcohol", "amplify", "another", "apology", "archive", "artwork",
-
-    "balance", "banking", "barrier", "battery", "because", "believe",
-    "benefit", "besides", "between", "biology", "brother", "builder",
-    "burning",
-
-    "cabinet", "capital", "captain", "careful", "carrier", "caution",
-    "central", "century", "channel", "charity", "chicken", "circuit",
-    "climate", "closing", "college", "comfort", "company", "connect",
-    "contain", "country", "courage", "culture",
-
-    "darling", "dealing", "decimal", "decided", "decline", "default",
-    "deliver", "dentist", "desktop", "develop", "diamond", "digital",
-    "display",
-
-    "elegant", "element", "elevate", "emotion", "evening", "example",
-    "explore",
-
-    "factory", "failure", "feature", "fiction", "freedom",
-
-    "gallant", "gallery", "general", "gesture", "gateway", "glimmer",
-
-    "harvest", "harmony", "history", "housing",
-
-    "journey", "justice",
-
-    "kingdom",
-
-    "library",
-
-    "machine", "natural", "network", "notable",
-
-    "packing", "payment", "reading", "writing"
-]
-
+from random_word import RandomWords
 import random
+word = [0]
 
-guess_word = words[random.randint(1,101)]
+r = RandomWords()
+
+# Return a single random word
 
 
-def replace_letter(strs,let,ind):
+guess_word = r.get_random_word()
+print(guess_word)
+
+
+def replace_letter(strs, let, ind):
     if ind < len(strs):
         temp = list(strs)
         temp[ind] = let
         return "".join(temp)
     return strs
-    
-
-
 
 
 print("###### Welcome to  Word Guessing Game #######")
-print("Guess the letter of the word which has length 7 ")
+print(f"Guess the letter of the word which has length {len(guess_word)} ")
 
-guess_str = "_ _ _ _ _ _ _"
+tempstr = list(guess_word)
+
+user_guess_space = " ".join(tempstr)
+print("This is test str length", len(user_guess_space))
+
 guess_word_temp = guess_word
 
 
-user_guess_space = list(guess_word)
-user_guess_space = " ".join(user_guess_space)
+tempstr = []
+for i in user_guess_space:
+    if (i >= 'a' and i <= 'z') or (i >= 'A' and i <= 'Z'):
+        tempstr.append('_')
+    else:
+        tempstr.append(i)
+guess_str = "".join(tempstr)
+print("this is tempstr -> >>>> ", len(guess_str))
+
+
 ans = user_guess_space
 total_times = 0
 
 while True:
-    total_times+=1
+    total_times += 1
 
     user_guess = input("Guess the letter: ")
 
     if user_guess in user_guess_space:
         show_ind = user_guess_space.index(user_guess)
-        guess_str = replace_letter(guess_str,user_guess,show_ind)
+        guess_str = replace_letter(guess_str, user_guess, show_ind)
 
-        print("current state -> ",guess_str)
-        user_guess_space = replace_letter(user_guess_space,"*",show_ind)
+        print("current state -> ", guess_str)
+        user_guess_space = replace_letter(user_guess_space, "*", show_ind)
 
     else:
         print("Opps You have enter Wrong letter try again!!!")
-        print("current state -> ",guess_str)
+        print("current state -> ", guess_str)
+        print()
 
     if guess_str == ans:
-        print(f"Hurray You have Guessed the word correctly in {total_times} !!!!!")
+        print(
+            f"Hurray You have Guessed the word correctly in {total_times} !!!!!")
         break
-
-
-
